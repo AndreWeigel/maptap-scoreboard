@@ -66,7 +66,7 @@ test('streak broken by a loss on an active day', () => {
   assert.equal(s.badges.currentWinStreak.length, 1);
 });
 
-test('record and participation streak badges', () => {
+test('record and low badges', () => {
   const s = computeStandings([
     row('2026-07-01', 'alice', 700), row('2026-07-02', 'alice', 990),
     row('2026-07-02', 'bob', 500), row('2026-07-03', 'alice', 600),
@@ -74,8 +74,18 @@ test('record and participation streak badges', () => {
   assert.equal(s.badges.record.score, 990);
   assert.equal(s.badges.record.playerId, 'alice');
   assert.equal(s.badges.record.date, '2026-07-02');
-  assert.equal(s.badges.longestParticipationStreak.playerId, 'alice');
-  assert.equal(s.badges.longestParticipationStreak.length, 3);
+  assert.deepEqual([s.badges.low.playerId, s.badges.low.score, s.badges.low.date], ['bob', 500, '2026-07-02']);
+});
+
+test('wildest/steadiest need 5 days and use population σ', () => {
+  const days = ['01', '02', '03', '04', '05'].map((d) => `2026-07-${d}`);
+  const s = computeStandings([
+    ...days.map((d, i) => row(d, 'alice', i % 2 ? 900 : 700)), // σ ≈ 98
+    ...days.map((d) => row(d, 'bob', 800)),                    // σ = 0
+    row('2026-07-01', 'carol', 100), row('2026-07-02', 'carol', 999), // too few days
+  ], CFG);
+  assert.deepEqual([s.badges.wildest.playerId, s.badges.wildest.sd], ['alice', 98]);
+  assert.deepEqual([s.badges.steadiest.playerId, s.badges.steadiest.sd], ['bob', 0]);
 });
 
 test('leaderboard ranked by points by default', () => {

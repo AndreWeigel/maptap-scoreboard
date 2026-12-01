@@ -66,6 +66,33 @@
     --l3: #f97316;
     --l4: #dc2626;                /* red */
   }
+  /* Winter edition (theme: 'winter'), Yule: the longest night, warm. Indigo starry sky, candle gold +
+     holly red, a low sun glowing on the horizon; the calendar goes from night to the returning sun. */
+  :root[data-theme="winter"] {
+    --bg: #0a0d26;
+    --bg-2: #262a66;
+    --panel: rgba(20, 20, 50, 0.86);
+    --panel-solid: #16163a;
+    --border: rgba(255, 210, 150, 0.18);
+    --text: #fff7ea;
+    --muted: #cfc2da;
+    --dim: #9a8fb3;
+    --shade-rgb: 10, 13, 38;
+    --accent: #f9c74f;            /* candle gold */
+    --accent-rgb: 249, 199, 79;
+    --accent-hi: #ffe7a3;
+    --accent-fade: #e5484d;
+    --accent-2: #e5484d;          /* holly berry */
+    --accent-2-rgb: 229, 72, 77;
+    --l0: rgba(255,214,150,.08);
+    --l1: rgba(167,139,250,.55);  /* night lilac */
+    --l2: rgba(244,143,177,.75);  /* dawn rose */
+    --l3: #f9c74f;                /* gold */
+    --l4: #fff1b8;                /* the sun's back */
+  }
+  :root[data-theme="winter"] #vignette { background:
+    radial-gradient(70% 38% at 50% 106%, rgba(255, 176, 84, .30), rgba(229, 72, 77, .08) 60%, transparent 80%),
+    radial-gradient(120% 90% at 50% 32%, transparent 40%, rgba(var(--shade-rgb), .55) 100%); }
   * { box-sizing: border-box; }
   html, body { overflow-x: hidden; }
   body {
@@ -206,10 +233,21 @@
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   tbody tr, .badge { animation: rise .35s ease both; }
 
-  /* ---- Autumn edition extras: the edition label and falling leaves exist only under data-theme="autumn" ---- */
+  /* ---- Edition extras: the edition label and falling leaves/snow (#leaves) exist only under a theme ---- */
   .edition, #leaves { display: none; }
-  :root[data-theme="autumn"] .edition { display: inline-block; }
-  :root[data-theme="autumn"] #leaves { display: block; }
+  :root[data-theme] .edition { display: inline-block; }
+  :root[data-theme] #leaves { display: block; }
+  :root[data-theme="autumn"] .edition::before { content: "🍂 AUTUMN EDITION"; }
+  :root[data-theme="winter"] .edition::before { content: "☀ YULE EDITION"; }
+  :root[data-theme="winter"] .edition { color: #2a1406; background: linear-gradient(var(--accent-hi), var(--accent) 55%, #f08a3c); box-shadow: 3px 3px 0 rgba(var(--shade-rgb), .9), 0 0 18px rgba(249, 170, 79, .5); }
+  :root[data-theme="winter"] .switch .knob { background:
+    radial-gradient(circle, #fff1b8 0 26%, var(--accent) 28% 40%, transparent 42%),
+    repeating-conic-gradient(var(--accent) 0 9deg, transparent 9deg 30deg) var(--panel-solid); }
+  /* Snow: soft dots, not glyphs. Each flake has a depth: far ones are small, dim, slow, and sway little. */
+  :root[data-theme="winter"] #leaves span { opacity: var(--o); animation-name: snowfall; }
+  :root[data-theme="winter"] #leaves b { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, #fff 0 32%, rgba(255,255,255,.5) 55%, transparent 72%); animation-name: drift; }
+  @keyframes snowfall { from { transform: translate(0, -6vh); } to { transform: translate(8vw, 106vh); } }  /* a light wind */
+  @keyframes drift { from { transform: translateX(calc(var(--w) * -1)); } to { transform: translateX(var(--w)); } }
   .edition { margin-top: 14px; font-family: var(--pixel); font-size: .62rem; letter-spacing: 2px; color: #1c0d08; background: linear-gradient(var(--accent), #fb923c); padding: 7px 12px 6px; border-radius: 4px; box-shadow: 3px 3px 0 rgba(var(--shade-rgb), .9), 0 0 18px rgba(251, 146, 60, .45); }
   #leaves { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   /* outer span falls, inner glyph sways, so the two transforms don't fight */
@@ -241,7 +279,7 @@
   <header class="hero">
     <a class="kicker" href="https://www.maptap.gg" target="_blank" rel="noopener">▶ PLAY MAPTAP.GG</a>
     <h1 class="wordmark"><span class="map">Map</span><span class="tap">Tap</span> <span class="sub">Scoreboard</span></h1>
-    <div class="edition">🍂 AUTUMN EDITION</div>
+    <div class="edition"></div>
     <div class="meta">
       <select class="season-pick" id="season-pick" aria-label="Season" onchange="setParam('season', this.selectedIndex === 0 ? '' : this.value, true)" hidden></select>
       <span id="season"></span>
@@ -330,15 +368,26 @@
 
 <!-- ===== Data (classic script, unchanged logic) ===== -->
 <script>
-// Autumn edition (theme stamped on <html> by the server): pumpkin knob, and a dozen falling
-// leaves spread out with negative delays so the screen isn't empty on load.
-if (document.documentElement.dataset.theme === 'autumn') {
-  document.querySelector('.knob').textContent = '🎃';
+// Season editions (theme stamped on <html> by the server): a themed knob, and things falling
+// (leaves, or snow) spread out with negative delays so the screen isn't empty on load.
+const EDITION = {
+  autumn: { knob: '🎃', glyphs: ['🍁', '🍂', '🍂'], n: 12 },
+  winter: { knob: '', snow: true, n: 70 },     // knob is a CSS sun, turning back at midwinter
+}[document.documentElement.dataset.theme];
+if (EDITION) {
+  document.querySelector('.knob').textContent = EDITION.knob;
   const leaves = document.getElementById('leaves');
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < EDITION.n; i++) {
     const s = document.createElement('span');
-    s.style.cssText = `left:${(i * 83) % 100}%;--d:${14 + (i * 7) % 9}s;--delay:-${((i * 5.3) % 20).toFixed(1)}s;--s:${16 + (i * 5) % 12}px`;
-    s.innerHTML = `<b>${i % 3 ? '🍂' : '🍁'}</b>`;
+    if (EDITION.snow) {
+      const z = ((i * 37) % 100) / 100; // depth: 0 far .. 1 near
+      s.style.cssText = `left:${(i * 83) % 108 - 8}%;--d:${(26 - z * 14).toFixed(1)}s;--delay:-${((i * 5.3) % 26).toFixed(1)}s;`
+        + `--s:${(2 + z * 7).toFixed(1)}px;--o:${(0.35 + z * 0.6).toFixed(2)};--w:${(6 + z * 16).toFixed(0)}px`;
+      s.innerHTML = '<b></b>';
+    } else {
+      s.style.cssText = `left:${(i * 83) % 100}%;--d:${14 + (i * 7) % 9}s;--delay:-${((i * 5.3) % 20).toFixed(1)}s;--s:${16 + (i * 5) % 12}px`;
+      s.innerHTML = `<b>${EDITION.glyphs[i % 3]}</b>`;
+    }
     leaves.appendChild(s);
   }
 }
@@ -456,13 +505,12 @@ async function load() {
   document.getElementById('updated').textContent = 'Updated ' + new Date(s.updatedAt).toLocaleTimeString();
 
   const b = s.badges;
-  const mostConsistent = [...s.leaderboard].sort((a, b) => b.participationPct - a.participationPct)[0];
   document.getElementById('badges').innerHTML = [
     b.record && badge('Season record', b.record.score, `${b.record.name} · ${b.record.date}`),
+    b.low && badge('Season low 💀', b.low.score, `${b.low.name} · ${b.low.date}`),
+    b.wildest && badge('Rollercoaster 🎢', '±' + b.wildest.sd, b.wildest.name),
+    b.steadiest && badge('Steadiest 🧘', '±' + b.steadiest.sd, b.steadiest.name),
     b.mostFire && badge('Most 🔥 rounds', b.mostFire.count, b.mostFire.name),
-    mostConsistent && badge('Most consistent 📅', mostConsistent.participationPct + '%', mostConsistent.name),
-    b.currentWinStreak && badge('Win streak', b.currentWinStreak.length, b.currentWinStreak.name),
-    b.longestParticipationStreak && badge('Longest run', b.longestParticipationStreak.length + ' days', b.longestParticipationStreak.name),
   ].filter(Boolean).join('');
 
   const medals = new URLSearchParams(location.search).get('sort') === 'medals';
@@ -537,6 +585,8 @@ else {
 
     // Autumn edition: the earth becomes a glowing world pumpkin (pumpkinGeometry/Skin/Stem below).
     const AUTUMN = document.documentElement.dataset.theme === 'autumn';
+    // Winter edition: a snowball earth, every continent under snow, the sea dark ice (snowballSkin below).
+    const WINTER = document.documentElement.dataset.theme === 'winter';
     const SQUASH = 0.78; // pumpkin height vs width
 
     const group = new THREE.Group();
@@ -552,16 +602,17 @@ else {
       ? new THREE.Mesh(pumpkinGeometry(), new THREE.MeshPhongMaterial({ map: tex, shininess: 14, specular: 0x3a2410 }))
       : new THREE.Mesh(
         new THREE.SphereGeometry(2, 64, 64),
-        new THREE.MeshPhongMaterial({ map: tex, shininess: 6, specular: 0x1b3a5a })
+        new THREE.MeshPhongMaterial(WINTER ? { map: tex, shininess: 40, specular: 0x5f7f9f } : { map: tex, shininess: 6, specular: 0x1b3a5a })
       );
     if (AUTUMN) {
       earth.material.onBeforeCompile = pumpkinSkin;
       earth.add(pumpkinStem());
     }
+    if (WINTER) earth.material.onBeforeCompile = snowballSkin;
     group.add(earth);
 
-    // atmosphere rim (fresnel glow on a slightly larger back-facing shell): cyan, or a softer warm glow for the pumpkin
-    const rim = AUTUMN ? 'vec4(1.0,0.52,0.12,1.0) * 0.65' : 'vec4(0.28,0.86,0.98,1.0)';
+    // atmosphere rim (fresnel glow on a slightly larger back-facing shell): cyan, a softer warm glow for the pumpkin, frost for winter
+    const rim = AUTUMN ? 'vec4(1.0,0.52,0.12,1.0) * 0.65' : WINTER ? 'vec4(0.78,0.9,1.0,1.0) * 0.8' : 'vec4(0.28,0.86,0.98,1.0)';
     const atmo = new THREE.Mesh(
       new THREE.SphereGeometry(AUTUMN ? 2.12 : 2.16, 64, 64),
       new THREE.ShaderMaterial({
@@ -573,7 +624,7 @@ else {
     if (AUTUMN) atmo.scale.y = SQUASH;
     group.add(atmo);
 
-    scene.add(new THREE.AmbientLight(AUTUMN ? 0xffd2a8 : 0x8899cc, AUTUMN ? 0.5 : 0.55));
+    scene.add(new THREE.AmbientLight(AUTUMN ? 0xffd2a8 : WINTER ? 0xbcd4ff : 0x8899cc, AUTUMN ? 0.5 : 0.55));
     const sun = new THREE.DirectionalLight(0xffffff, 1.5);
     sun.position.set(-3, 1.2, 3);
     scene.add(sun);
@@ -620,6 +671,102 @@ else {
       return stem;
     }
 
+    // ---- Snowball earth (winter edition) ----
+    // Same ocean test as pumpkinSkin, but polar ice counts as snow. Snow gets a faint cold
+    // glow so the night side still reads; colours are linear.
+    function snowballSkin(sh) {
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <map_fragment>', `
+          vec4 snowTex = textureLod(map, vMapUv, 1.5);
+          float snow = 1.0 - smoothstep(1.8, 3.0, snowTex.b / max(snowTex.r, 0.004));
+          diffuseColor.rgb = mix(vec3(0.010, 0.035, 0.090), vec3(0.78, 0.85, 0.93), snow);`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          totalEmissiveRadiance += snow * vec3(0.35, 0.5, 0.75) * 0.22;`);
+    }
+    // Santa's sleigh: a gilded silhouette sprite on a tilted orbit, with a golden spark trail fixed
+    // behind it in the same spinning frame, so one rotation per frame moves both. The globe hides the far side.
+    function sleighOrbit() {
+      const R = 2.45, orbit = new THREE.Group(), spin = new THREE.Group();
+      orbit.rotation.set(-0.95, 0, -0.55); // a slanted halo; its top passes the globe's right shoulder, clear of the wordmark
+      orbit.add(spin);
+
+      const tex = new THREE.CanvasTexture(drawSleigh());
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sprite.scale.set(1.15, 1.15 * 80 / 256, 1);
+      sprite.position.set(R, 0, 0);
+      spin.add(sprite);
+      const ahead = new THREE.Object3D(); // a point just ahead on the orbit, to aim the sprite along its path
+      ahead.position.set(R * Math.cos(0.05), 0, -R * Math.sin(0.05));
+      spin.add(ahead);
+
+      const N = 110, pos = new Float32Array(N * 3), fade = new Float32Array(N);
+      for (let k = 0; k < N; k++) {
+        const a = -(0.2 + k * 0.011), spread = 0.012 * k * (Math.random() - 0.5); // sparks scatter as they age
+        pos.set([(R + spread) * Math.cos(a), spread + 0.02 * (Math.random() - 0.5), -(R + spread) * Math.sin(a)], k * 3);
+        fade[k] = 1 - k / N;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('fade', new THREE.BufferAttribute(fade, 1));
+      spin.add(new THREE.Points(geo, new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: { px: { value: renderer.getPixelRatio() } },
+        vertexShader: `attribute float fade; uniform float px; varying float vF; void main(){ vF = fade;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = (2.0 + 7.0 * fade) * px * 7.0 / -mv.z;
+          gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `varying float vF; void main(){ float d = length(gl_PointCoord - 0.5);
+          gl_FragColor = vec4(1.0, 0.8, 0.42, 1.0) * smoothstep(0.5, 0.0, d) * vF; }`
+      })));
+
+      // Bank the sprite along its on-screen path, mirrored while it travels left so the reindeer lead.
+      const p = new THREE.Vector3(), q = new THREE.Vector3();
+      const turn = (da) => {
+        spin.rotation.y += da;
+        camera.updateMatrixWorld();
+        sprite.getWorldPosition(p).project(camera); ahead.getWorldPosition(q).project(camera);
+        const dx = (q.x - p.x) * camera.aspect, dy = q.y - p.y, left = dx < 0;
+        tex.repeat.x = left ? -1 : 1; tex.offset.x = left ? 1 : 0;
+        sprite.material.rotation = Math.atan2(dy, dx) + (left ? Math.PI : 0);
+      };
+      return { orbit, turn };
+    }
+    // The sleigh, drawn facing right on a 256x80 grid (canvas at 2x): Santa with his sack, two leaping
+    // reindeer on reins, all in candle gold with a soft glow, like the gilded animals of a solstice card.
+    function drawSleigh() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+      const g = c.getContext('2d');
+      g.scale(2, 2);
+      const gold = g.createLinearGradient(0, 0, 0, 80);
+      gold.addColorStop(0, '#fff1b8'); gold.addColorStop(1, '#f0a53c');
+      Object.assign(g, { fillStyle: gold, strokeStyle: gold, lineCap: 'round', lineJoin: 'round', shadowColor: 'rgba(255,190,90,.9)', shadowBlur: 6 });
+      const line = (w, ...pts) => { g.lineWidth = w; g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.stroke(); };
+      const blob = (x, y, rx, ry, rot = 0) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); g.fill(); };
+
+      // sleigh: high-backed body, two struts, a runner curling up at the front
+      g.beginPath(); g.moveTo(10, 30); g.quadraticCurveTo(6, 30, 8, 36); g.lineTo(14, 54); g.lineTo(64, 54);
+      g.quadraticCurveTo(74, 54, 76, 42); g.lineTo(60, 42); g.lineTo(54, 46); g.lineTo(22, 46); g.lineTo(18, 30); g.closePath(); g.fill();
+      line(2, 24, 54, 24, 62); line(2, 56, 54, 56, 62);
+      g.lineWidth = 2.5; g.beginPath(); g.moveTo(8, 62); g.lineTo(70, 62); g.quadraticCurveTo(84, 62, 82, 50); g.quadraticCurveTo(80, 44, 74, 48); g.stroke();
+      // sack, Santa, his hat with the tip flying back
+      blob(24, 36, 9, 9); blob(40, 37, 9, 10); blob(44, 24, 5, 5);
+      g.beginPath(); g.moveTo(39, 22); g.lineTo(49, 21); g.quadraticCurveTo(44, 12, 34, 15); g.closePath(); g.fill(); blob(33, 16, 2.4, 2.4);
+      line(1.2, 48, 33, 104, 36, 172, 32); // reins
+
+      const deer = (x, y) => {
+        blob(x, y, 20, 7, -0.08);                                               // body
+        line(6, x + 15, y - 2, x + 24, y - 12);                                 // neck
+        blob(x + 29, y - 13, 7, 3.6, 0.3);                                      // head
+        line(1.6, x + 24, y - 16, x + 20, y - 24, x + 14, y - 30); line(1.6, x + 21, y - 22, x + 27, y - 28); line(1.6, x + 17, y - 27, x + 20, y - 33);
+        line(1.6, x + 26, y - 16, x + 26, y - 26, x + 22, y - 33); line(1.6, x + 26, y - 25, x + 31, y - 30); // antlers
+        line(3, x + 12, y + 3, x + 24, y + 9, x + 32, y + 6); line(3, x + 10, y + 4, x + 20, y + 12, x + 28, y + 12);   // forelegs reach
+        line(3, x - 14, y + 3, x - 26, y + 8, x - 38, y + 7); line(3, x - 12, y + 4, x - 24, y + 11, x - 36, y + 12); // hind legs push off
+        line(2, x - 19, y - 3, x - 24, y - 6);                                  // tail
+      };
+      deer(128, 40); deer(200, 36);
+      return c;
+    }
+
     function applyResize() {
       renderer.setSize(innerWidth, innerHeight);
       camera.aspect = innerWidth / innerHeight;
@@ -628,7 +775,10 @@ else {
       camera.updateProjectionMatrix();
       if (reduce) renderer.render(scene, camera);
     }
+    const sleigh = WINTER ? sleighOrbit() : null;
+    if (sleigh) scene.add(sleigh.orbit);
     applyResize();
+    if (sleigh) sleigh.turn(-1.2); // start on the front face (after applyResize: aiming projects through the camera)
     // coalesce bursty resizes (mobile URL-bar show/hide) into one buffer reallocation per frame
     let rzPending = null;
     addEventListener('resize', () => { if (rzPending == null) rzPending = requestAnimationFrame(() => { rzPending = null; applyResize(); }); });
@@ -641,6 +791,7 @@ else {
       rafId = requestAnimationFrame(tick);
       if (t - last < 33) return;
       earth.rotation.y += 0.0016 * ((t - last) / 16.7);
+      if (sleigh) sleigh.turn(0.0045 * ((t - last) / 16.7)); // a lap in ~25s
       last = t;
       renderer.render(scene, camera);
     }

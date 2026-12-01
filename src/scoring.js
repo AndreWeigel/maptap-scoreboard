@@ -58,6 +58,7 @@ function computeStandings(rows, cfg, sort) {
   const players = new Map();
   const winnersByDay = new Map();
   let record = null;
+  let low = null;
 
   for (const date of activeDays) {
     const ranked = rankDay(byDate.get(date));
@@ -67,14 +68,14 @@ function computeStandings(rows, cfg, sort) {
       if (!p) {
         p = {
           playerId: r.player_id, name: r.player_name, ranks: [], points: 0,
-          played: 0, totalFinal: 0, best: 0, fire: 0, panic: 0, playedDays: new Set(),
+          played: 0, totalFinal: 0, totalSq: 0, best: 0, fire: 0, panic: 0,
         };
         players.set(r.player_id, p);
       }
       p.name = r.player_name;
       p.played++;
-      p.playedDays.add(date);
       p.totalFinal += r.final_score;
+      p.totalSq += r.final_score ** 2;
       if (r.final_score > p.best) p.best = r.final_score;
       // ranks[n] = days finished nth. Dense, so both comparators can walk it.
       while (p.ranks.length <= r.rank) p.ranks.push(0);
@@ -86,6 +87,9 @@ function computeStandings(rows, cfg, sort) {
       }
       if (!record || r.final_score > record.score) {
         record = { playerId: r.player_id, name: r.player_name, score: r.final_score, date };
+      }
+      if (!low || r.final_score < low.score) {
+        low = { playerId: r.player_id, name: r.player_name, score: r.final_score, date };
       }
     }
   }
@@ -121,18 +125,6 @@ function computeStandings(rows, cfg, sort) {
     }
   }
 
-  let longestParticipationStreak = null;
-  for (const p of players.values()) {
-    let best = 0, cur = 0;
-    for (const date of activeDays) {
-      cur = p.playedDays.has(date) ? cur + 1 : 0;
-      if (cur > best) best = cur;
-    }
-    if (!longestParticipationStreak || best > longestParticipationStreak.length) {
-      longestParticipationStreak = { playerId: p.playerId, name: p.name, length: best };
-    }
-  }
-
   const maxBy = (key) => {
     let top = null;
     for (const p of players.values()) {
@@ -143,14 +135,29 @@ function computeStandings(rows, cfg, sort) {
     return top;
   };
 
+  // Spread of a player's final scores (population σ). A handful of days says
+  // nothing, so only regulars qualify.
+  const MIN_DAYS = 5;
+  let wildest = null, steadiest = null;
+  for (const p of players.values()) {
+    if (p.played < MIN_DAYS) continue;
+    const mean = p.totalFinal / p.played;
+    const sd = Math.round(Math.sqrt(Math.max(0, p.totalSq / p.played - mean ** 2)));
+    const v = { playerId: p.playerId, name: p.name, sd };
+    if (!wildest || sd > wildest.sd) wildest = v;
+    if (!steadiest || sd < steadiest.sd) steadiest = v;
+  }
+
   return {
     activeDays: activeDays.length,
     leaderboard,
     badges: {
       record,
+      low,
+      wildest,
+      steadiest,
       mostFire: maxBy('fire'),
       currentWinStreak,
-      longestParticipationStreak,
     },
   };
 }
