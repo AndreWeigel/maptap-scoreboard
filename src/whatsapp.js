@@ -1,7 +1,7 @@
 const {
   default: makeWASocket,
   useMultiFileAuthState,
-  fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
   DisconnectReason,
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
@@ -26,7 +26,10 @@ function rememberSent(id, message) {
 
 async function startWhatsApp(db, status) {
   const { state, saveCreds } = await useMultiFileAuthState(config.AUTH_DIR);
-  const { version } = await fetchLatestBaileysVersion();
+  // Straight from web.whatsapp.com: the Baileys repo's version file lags, and
+  // WhatsApp answers a stale version with a 405 on every connect (2026-12-01).
+  // On a fetch error this falls back to Baileys' bundled version.
+  const { version } = await fetchLatestWaWebVersion({});
 
   const sock = makeWASocket({
     version,
