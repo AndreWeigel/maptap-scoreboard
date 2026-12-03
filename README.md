@@ -42,7 +42,8 @@ the scoreboard (`/?season=1`). The API takes `?season=N`, or `from`/`to` for an
 arbitrary range: `GET /api/standings?from=YYYY-MM-DD&to=YYYY-MM-DD`. A season can
 also set `theme`, which restyles the site whenever that season is the one on
 screen: `autumn` (Season 2) is warm colours, falling leaves, and a glowing world
-pumpkin in place of the earth. Picking a season in the header is a real page load,
+pumpkin in place of the earth; `winter` (Season 3) is a Yule night: indigo sky, candle
+gold and holly red, falling snow, a snowball earth, and Santa's sleigh circling it (3D models from the Christmas Pack by WillowBoxArt, `views/sleigh.glb`). Picking a season in the header is a real page load,
 so the theme is re-stamped server-side — switch to a season without one and the
 board goes back to the default look.
 

@@ -8,10 +8,11 @@ module.exports = {
   // the newest one that has started is live. Add the next one ahead of time and
   // it takes over on its day. `theme` restyles the site whenever that season is
   // the one being viewed, live or from the picker — a season without one looks
-  // default (only 'autumn' exists; see the data-theme block in scoreboard.html).
+  // default ('autumn' and 'winter' exist; see the data-theme blocks in scoreboard.html).
   SEASONS: [
     { name: 'Season 1', from: '2026-01-01' },
     { name: 'Season 2', from: '2026-09-23', theme: 'autumn' },  // autumn equinox
+    { name: 'Season 3', from: '2026-12-21', theme: 'winter' },  // winter solstice
   ],
   CRON_TIME: '59 23 * * *',     // daily winner computation (+ daily digest)
   DAILY_SUMMARY: process.env.DAILY_SUMMARY === 'true',   // post nightly digest to the group (default off)

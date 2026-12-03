@@ -125,6 +125,9 @@ function createApp(db, status) {
     res.type('html').send(theme ? html.replace('<html lang="en">', `<html lang="en" data-theme="${theme}">`) : html);
   });
 
+  // Winter edition's 3D sleigh team (WillowBoxArt Christmas Pack, composed + decimated in Blender).
+  app.get('/sleigh.glb', (req, res) => res.sendFile(path.join(__dirname, '..', 'views', 'sleigh.glb'), { maxAge: '7d' }));
+
   // ---- Admin (Basic Auth). ----
   app.get('/admin', basicAuth, (_req, res) => {
     res.sendFile(path.join(__dirname, '..', 'views', 'admin.html'));
