@@ -238,11 +238,15 @@
   :root[data-theme] .edition { display: inline-block; }
   :root[data-theme] #leaves { display: block; }
   :root[data-theme="autumn"] .edition::before { content: "🍂 AUTUMN EDITION"; }
-  :root[data-theme="winter"] .edition::before { content: "☀ YULE EDITION"; }
+  :root[data-theme="winter"] .edition::before { content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='-12 -12 24 24'><g fill='none' stroke='%232a1406' stroke-width='2.4' stroke-linecap='round'><g transform='rotate(0)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(60)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(120)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(180)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(240)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(300)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g></g></svg>") "  WINTER EDITION"; } /* the knob's snowflake; a ☀/❄ glyph renders as a speck in the pixel font */
+  :root[data-theme="winter"] .edition { position: relative; }
+  /* a sprig of mistletoe pinned to the badge's corner */
+  :root[data-theme="winter"] .edition::after { content: ""; position: absolute; right: -20px; top: -18px; width: 34px; height: 37px; transform: rotate(18deg);
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'><g fill='%236f8f34'><ellipse cx='11' cy='26' rx='10' ry='4' transform='rotate(-50 11 26)'/><ellipse cx='29' cy='26' rx='10' ry='4' transform='rotate(50 29 26)'/></g><g fill='%2396b84c'><ellipse cx='15' cy='32' rx='9.5' ry='3.6' transform='rotate(-78 15 32)'/><ellipse cx='25' cy='32' rx='9.5' ry='3.6' transform='rotate(78 25 32)'/></g><g fill='%23fffbea' stroke='%23cfc6a4' stroke-width='.6'><circle cx='16.5' cy='19' r='3'/><circle cx='23.5' cy='19' r='3'/><circle cx='20' cy='23.5' r='3'/></g><path fill='%23e5484d' d='M20 13 11 6v11zM20 13l9-7v11z'/><circle cx='20' cy='13' r='3' fill='%23b8262c'/></svg>") no-repeat center / contain; filter: drop-shadow(1px 2px 0 rgba(var(--shade-rgb), .8)); }
   :root[data-theme="winter"] .edition { color: #2a1406; background: linear-gradient(var(--accent-hi), var(--accent) 55%, #f08a3c); box-shadow: 3px 3px 0 rgba(var(--shade-rgb), .9), 0 0 18px rgba(249, 170, 79, .5); }
-  :root[data-theme="winter"] .switch .knob { background:
-    radial-gradient(circle, #fff1b8 0 26%, var(--accent) 28% 40%, transparent 42%),
-    repeating-conic-gradient(var(--accent) 0 9deg, transparent 9deg 30deg) var(--panel-solid); }
+  /* winter knob: a six-armed snowflake, slowly turning like the other knobs */
+  :root[data-theme="winter"] .switch .knob { box-shadow: 0 0 10px rgba(180, 220, 255, .55);
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><g fill='none' stroke='%23eef6ff' stroke-width='1.7' stroke-linecap='round'><g transform='rotate(0)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(60)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(120)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(180)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(240)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g><g transform='rotate(300)'><path d='M0 0V-10M0-6.6l-3-3M0-6.6l3-3M0-3.4l-2.2-2.2M0-3.4l2.2-2.2'/></g></g></svg>") center / 20px no-repeat var(--panel-solid); }
   /* Snow: soft dots, not glyphs. Each flake has a depth: far ones are small, dim, slow, and sway little. */
   :root[data-theme="winter"] #leaves span { opacity: var(--o); animation-name: snowfall; }
   :root[data-theme="winter"] #leaves b { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, #fff 0 32%, rgba(255,255,255,.5) 55%, transparent 72%); animation-name: drift; }
@@ -372,7 +376,7 @@
 // (leaves, or snow) spread out with negative delays so the screen isn't empty on load.
 const EDITION = {
   autumn: { knob: '🎃', glyphs: ['🍁', '🍂', '🍂'], n: 12 },
-  winter: { knob: '', snow: true, n: 70 },     // knob is a CSS sun, turning back at midwinter
+  winter: { knob: '', snow: true, n: 70 },     // knob is a CSS snowflake
 }[document.documentElement.dataset.theme];
 if (EDITION) {
   document.querySelector('.knob').textContent = EDITION.knob;
@@ -596,7 +600,10 @@ else {
 
     // Render on decode: a data: URI texture still decodes on a later task, so an eager
     // render (esp. the single reduced-motion frame) would otherwise show an untextured sphere.
-    const tex = new THREE.TextureLoader().load(EARTH_TEXTURE, () => renderer.render(scene, camera));
+    const tex = new THREE.TextureLoader().load(EARTH_TEXTURE, (t) => {
+      if (WINTER) earth.add(christmasLights(t.image)); // the land mask comes from the texture's pixels
+      renderer.render(scene, camera);
+    });
     tex.colorSpace = THREE.SRGBColorSpace;
     const earth = AUTUMN
       ? new THREE.Mesh(pumpkinGeometry(), new THREE.MeshPhongMaterial({ map: tex, shininess: 14, specular: 0x3a2410 }))
@@ -611,17 +618,34 @@ else {
     if (WINTER) earth.material.onBeforeCompile = snowballSkin;
     group.add(earth);
 
-    // atmosphere rim (fresnel glow on a slightly larger back-facing shell): cyan, a softer warm glow for the pumpkin, frost for winter
-    const rim = AUTUMN ? 'vec4(1.0,0.52,0.12,1.0) * 0.65' : WINTER ? 'vec4(0.78,0.9,1.0,1.0) * 0.8' : 'vec4(0.28,0.86,0.98,1.0)';
+    // atmosphere rim (fresnel glow on a slightly larger back-facing shell): cyan, a softer warm glow for the pumpkin;
+    // winter gets a frost rim with slow aurora ribbons (green to violet) drifting round its upper half
+    const clock = { value: 0 }; // ms, shared by the winter shaders, advanced in tick
+    // Winter's shell is much wider (2.7). g = -normal.view runs from ~0.67 where the view ray grazes the
+    // earth to 0 at the shell's outer edge: the frost fades out close to the planet, the aurora fades
+    // slowly over the whole shell, so it glows far out into the sky. It's strongest on the upper flanks,
+    // eased off straight up where the title sits.
+    const rim = AUTUMN ? 'vec4(1.0,0.52,0.12,1.0) * 0.65' : WINTER ? `vec4(mix(vec3(0.62,0.78,1.0), vec3(0.85,0.93,1.0), i) * 0.28 * pow(smoothstep(0.5, 0.68, g), 2.0)
+        + mix(vec3(0.08,1.0,0.42), vec3(0.72,0.3,1.0), 0.5 + 0.5 * sin(a * 2.0 + time * 0.00021))
+          * smoothstep(-0.3, 0.7, vN.y) * (1.0 - 0.6 * smoothstep(0.75, 1.0, vN.y))
+          * pow(0.5 + 0.5 * sin(a * 5.0 + time * 0.00042) * sin(a * 3.0 - time * 0.00027 + 1.3), 2.0)
+          * 1.15 * pow(smoothstep(0.0, 0.68, g), 2.0), 1.0)`
+      : 'vec4(0.28,0.86,0.98,1.0)';
     const atmo = new THREE.Mesh(
-      new THREE.SphereGeometry(AUTUMN ? 2.12 : 2.16, 64, 64),
+      new THREE.SphereGeometry(AUTUMN ? 2.12 : WINTER ? 2.7 : 2.16, 64, 64),
       new THREE.ShaderMaterial({
         transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending,
-        vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `varying vec3 vN; void main(){ float i = pow(0.80 - dot(vN, vec3(0.0,0.0,1.0)), 1.9); gl_FragColor = ${rim} * clamp(i,0.0,1.25); }`
+        vertexShader: `varying vec3 vN, vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
+        uniforms: { time: clock },
+        fragmentShader: `varying vec3 vN, vV; uniform float time; void main(){ float i = pow(0.80 - dot(vN, vec3(0.0,0.0,1.0)), 1.9);
+          float a = atan(vN.y, vN.x), g = -dot(vN, normalize(vV)); gl_FragColor = ${rim} * clamp(i,0.0,1.25);${WINTER ? ' gl_FragColor.a = min(1.0, max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b)));' : ''} }`
       })
     );
     if (AUTUMN) atmo.scale.y = SQUASH;
+    // winter: added light whose alpha equals its brightness. Plain additive weights colour by the shader's
+    // alpha and adds that alpha to the canvas, so over this wide shell the faded parts darkened the page into
+    // a black ring; zero alpha instead is invalid premultiplied colour, which real GPUs drop (no glow at all).
+    if (WINTER) Object.assign(atmo.material, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor });
     group.add(atmo);
 
     scene.add(new THREE.AmbientLight(AUTUMN ? 0xffd2a8 : WINTER ? 0xbcd4ff : 0x8899cc, AUTUMN ? 0.5 : 0.55));
@@ -672,24 +696,63 @@ else {
     }
 
     // ---- Snowball earth (winter edition) ----
-    // Same ocean test as pumpkinSkin, but polar ice counts as snow. Snow gets a faint cold
-    // glow so the night side still reads; colours are linear.
+    // Ocean test like pumpkinSkin's, but with a higher cut: this texture's forests are bluish
+    // (linear blue/red ~2-7: the Amazon and eastern US read as sea at a 1.8-3.0 cut) while open sea is 25+;
+    // the cut stays low (5-8) because JPEG blocks out at sea dip far below 25.
+    // Polar ice counts as snow. Snow gets a faint cold glow so the night side still reads; colours are linear.
     function snowballSkin(sh) {
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <map_fragment>', `
           vec4 snowTex = textureLod(map, vMapUv, 1.5);
-          float snow = 1.0 - smoothstep(1.8, 3.0, snowTex.b / max(snowTex.r, 0.004));
+          float snow = 1.0 - smoothstep(5.0, 8.0, snowTex.b / max(snowTex.r, 0.004));
           diffuseColor.rgb = mix(vec3(0.010, 0.035, 0.090), vec3(0.78, 0.85, 0.93), snow);`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           totalEmissiveRadiance += snow * vec3(0.35, 0.5, 0.75) * 0.22;`);
     }
-    // Santa's sleigh: a 3D model (Santa, sleigh, sack and four reindeer; "Christmas Pack" by
-    // WillowBoxArt, credit required, see README) on a tilted orbit, feet toward the globe and nose along
-    // the path, so it banks and turns like a real object. A golden spark trail sits behind it in the same
-    // spinning frame, so one rotation per frame moves both. The globe hides the far side. If the model
-    // can't load, the globe just flies without it.
+    // Christmas lights: a few hundred bulbs scattered over the continents (picked with snowballSkin's
+    // blue-vs-red ocean test, on the texture's pixels), each with its own colour and
+    // flicker. They ride the earth's spin, and fade out toward the limb so the far side stays dark.
+    function christmasLights(img) {
+      const W = 512, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
+      const px = g.getImageData(0, 0, W, H).data, lin = (v) => Math.pow(v / 255, 2.2);
+      const COLS = [[1, 0.22, 0.18], [0.3, 1, 0.4], [1, 0.78, 0.3], [0.45, 0.6, 1], [1, 0.93, 0.8]]; // red, green, gold, blue, warm white
+      const pos = [], col = [], seed = [], R = 2.012;
+      for (let k = 0; k < 40000 && seed.length < 600; k++) {
+        const x = Math.floor(Math.random() * W), y = Math.floor(H * (0.1 + 0.65 * Math.random())); // 72°N to 45°S: no lights on the ice caps
+        const o = (y * W + x) * 4;
+        if (lin(px[o + 2]) / Math.max(lin(px[o]), 0.004) > 6.5) continue; // water (snowballSkin's cut)
+        const phi = (x / W) * Math.PI * 2, th = (y / H) * Math.PI;   // SphereGeometry's own uv -> position mapping
+        pos.push(-R * Math.cos(phi) * Math.sin(th), R * Math.cos(th), R * Math.sin(phi) * Math.sin(th));
+        col.push(...COLS[seed.length % COLS.length]); seed.push(Math.random());
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      geo.setAttribute('seed', new THREE.Float32BufferAttribute(seed, 1));
+      return new THREE.Points(geo, new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, // normal blending: added light would wash out to white on the snow
+        uniforms: { px: { value: renderer.getPixelRatio() }, time: clock },
+        vertexShader: `attribute vec3 color; attribute float seed; uniform float px, time; varying float vA; varying vec3 vC; void main(){
+          float tw = 0.5 + 0.5 * sin(time * (0.0015 + 0.004 * seed) + seed * 60.0);
+          vA = (0.35 + 0.65 * tw * tw) * smoothstep(0.05, 0.35, normalize(normalMatrix * position).z); // flicker; dark past the limb
+          vC = color;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = (3.2 + 2.6 * seed) * (0.75 + 0.25 * tw) * px * 7.0 / -mv.z;
+          gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `varying float vA; varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5);
+          float bulb = smoothstep(0.3, 0.16, d), halo = 0.45 * smoothstep(0.5, 0.1, d);
+          gl_FragColor = vec4(mix(vC, vec3(1.0), 0.5 * smoothstep(0.12, 0.0, d)), max(bulb, halo) * vA); }` // coloured bulb, hot centre, soft halo
+      }));
+    }
+
+    // Santa's sleigh: a 3D model (Santa, sleigh, sack and eight reindeer; "Christmas Pack" by
+    // WillowBoxArt, credit required, see README) on a low tilted orbit, feet toward the globe and nose
+    // along the path, so it banks and turns like a real object. Golden sparks twinkle around the team and
+    // stream off the sleigh; each stays where it was dropped, drifts down toward the globe and fades.
+    // The globe hides the far side. If the model can't load, the globe just flies without it.
     function sleighOrbit() {
-      const R = 2.45, orbit = new THREE.Group(), spin = new THREE.Group();
+      const R = 2.3, orbit = new THREE.Group(), spin = new THREE.Group();
       orbit.rotation.set(-0.95, 0, -0.55); // a slanted halo; its top passes the globe's right shoulder, clear of the wordmark
       orbit.add(spin);
       // spin turns +y, so at (R,0,0) the sleigh moves toward -z: the holder points the model's
@@ -701,37 +764,71 @@ else {
 
       import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync('/sleigh.glb')).then((g) => {
         const team = g.scene;
-        team.scale.setScalar(0.19);                // ~5.7 m long nose to tail -> ~1.1 units
-        team.position.set(0, -0.12, -0.25);        // centre the team on the orbit (the model's origin is the sleigh)
+        // the model has two rows of reindeer; clone them two rows further ahead (meshes are shared)
+        const four = ['Reindeer1', 'Reindeer2', 'Reindeer3', 'Reindeer4'].map((n) => team.getObjectByName(n)).filter(Boolean);
+        four.forEach((d) => { const c = d.clone(); c.position.z += 2.4; d.parent.add(c); deer.push(d, c); });
+        team.scale.setScalar(0.1);                 // ~8 m long nose to tail -> ~0.8 units
+        team.position.set(0, -0.05, -0.25);        // centre the team on the orbit (the model's origin is the sleigh)
+        team.traverse((o) => { if (o.isMesh) { o.material.emissive.set(0xffb060); o.material.emissiveIntensity = 0.05; } }); // lamplit, even on the night side
         holder.add(team);
-        deer = ['Reindeer1', 'Reindeer2', 'Reindeer3', 'Reindeer4'].map((n) => team.getObjectByName(n)).filter(Boolean);
         deer.forEach((d) => { d.userData.y = d.position.y; });
         if (reduce) renderer.render(scene, camera);
       }).catch((e) => console.warn('[sleigh] failed, flying without it:', e));
 
-      const N = 110, pos = new Float32Array(N * 3), fade = new Float32Array(N);
-      for (let k = 0; k < N; k++) {
-        const a = -(0.2 + k * 0.011), spread = 0.012 * k * (Math.random() - 0.5); // sparks scatter as they age
-        pos.set([(R + spread) * Math.cos(a), spread + 0.02 * (Math.random() - 0.5), -(R + spread) * Math.sin(a)], k * 3);
-        fade[k] = 1 - k / N;
-      }
+      // the sparks: a ring buffer in the orbit's (non-spinning) frame, so each stays where it was dropped.
+      // Every spark gets its own spot (behind the sleigh, or anywhere around the team), drift, lifetime,
+      // size and twinkle.
+      const N = 1000, RATE = 220; // sparks alive at most, sparks per second
+      const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), fade = new Float32Array(N);
+      const born = new Float32Array(N), life = new Float32Array(N), seed = Float32Array.from({ length: N }, Math.random);
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       geo.setAttribute('fade', new THREE.BufferAttribute(fade, 1));
-      spin.add(new THREE.Points(geo, new THREE.ShaderMaterial({
+      geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+      const sparks = new THREE.Points(geo, new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-        uniforms: { px: { value: renderer.getPixelRatio() } },
-        vertexShader: `attribute float fade; uniform float px; varying float vF; void main(){ vF = fade;
-          vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = (2.0 + 7.0 * fade) * px * 7.0 / -mv.z;
+        uniforms: { px: { value: renderer.getPixelRatio() }, time: { value: 0 } },
+        vertexShader: `attribute float fade, seed; uniform float px, time; varying float vA; varying vec3 vC; void main(){
+          vA = pow(fade, 0.7) * (0.7 + 0.3 * sin(time * 0.009 + seed * 40.0)); // twinkle
+          vC = mix(vec3(1.0, 0.62, 0.28), vec3(1.0, 0.95, 0.78), seed);       // ember to white-gold
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = (2.5 + 8.0 * seed * seed) * (0.4 + 0.6 * fade) * px * 7.0 / -mv.z; // mostly fine dust, a few big sparks
           gl_Position = projectionMatrix * mv; }`,
-        fragmentShader: `varying float vF; void main(){ float d = length(gl_PointCoord - 0.5);
-          gl_FragColor = vec4(1.0, 0.8, 0.42, 1.0) * smoothstep(0.5, 0.0, d) * vF; }`
-      })));
+        fragmentShader: `varying float vA; varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5);
+          gl_FragColor = vec4(vC, 1.0) * smoothstep(0.5, 0.0, d) * vA; }`
+      }));
+      sparks.frustumCulled = false; // positions change every frame; the bounding sphere would go stale
+      orbit.add(sparks);
+
+      let next = 0, owed = 0, prev = null;
+      const drop = (t) => {
+        // 40% stream off the sleigh's tail (~0.17 rad behind the team's centre), 60% sparkle anywhere
+        // from the tail to the lead reindeer's noses (~0.17 rad ahead) and drift off behind
+        const i = next++ % N, around = Math.random() < 0.6, th = spin.rotation.y;
+        const a = around ? th - 0.17 + 0.36 * Math.random() : th - 0.17 - 0.04 * Math.random();
+        const r = around ? R - 0.02 + 0.16 * Math.random() : R + 0.08 * (Math.random() - 0.4), cx = Math.cos(a), cz = -Math.sin(a);
+        pos.set([r * cx, (around ? 0.14 : 0.08) * (Math.random() - 0.5), r * cz], i * 3);
+        const fall = 0.03 + 0.06 * Math.random(); // sink toward the globe, plus a little random scatter
+        vel.set([-fall * cx + 0.05 * (Math.random() - 0.5), 0.05 * (Math.random() - 0.5), -fall * cz + 0.05 * (Math.random() - 0.5)], i * 3);
+        born[i] = t; life[i] = around ? 700 + 1500 * Math.random() : 2000 + 2700 * Math.random();
+      };
+      const shed = (t) => {
+        const dt = prev == null ? 0 : Math.min(t - prev, 100) / 1000; prev = t; // clamp: no burst after a hidden tab
+        for (owed += RATE * dt; owed >= 1; owed--) drop(t);
+        for (let i = 0; i < N; i++) {
+          const age = life[i] ? (t - born[i]) / life[i] : 1;
+          fade[i] = age < 1 ? 1 - age : 0;
+          if (age < 1) for (let k = i * 3; k < i * 3 + 3; k++) pos[k] += vel[k] * dt;
+        }
+        geo.attributes.position.needsUpdate = geo.attributes.fade.needsUpdate = true;
+        sparks.material.uniforms.time.value = t;
+      };
 
       // the reindeer bob out of step, as if galloping on air
       const turn = (da, t = 0) => {
         spin.rotation.y += da;
-        deer.forEach((d, i) => { d.position.y = d.userData.y + 0.12 * Math.sin(t / 160 + i * 1.7); });
+        deer.forEach((d, i) => { d.position.y = d.userData.y + 0.12 * Math.sin(t / 160 + i * 1.3); });
+        if (t) shed(t);
       };
       return { orbit, turn };
     }
@@ -760,6 +857,7 @@ else {
       rafId = requestAnimationFrame(tick);
       if (t - last < 33) return;
       earth.rotation.y += 0.0016 * ((t - last) / 16.7);
+      clock.value = t;
       if (sleigh) sleigh.turn(0.0045 * ((t - last) / 16.7), t); // a lap in ~25s
       last = t;
       renderer.render(scene, camera);
